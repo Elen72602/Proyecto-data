@@ -1,52 +1,44 @@
-# Predicción de contratación de depósitos a plazo
+# Priorización de viviendas para evaluación energética
 
-Proyecto introductorio de machine learning con Python. El notebook recorre un caso de negocio completo, desde la descarga de datos reales por la API de Kaggle hasta la evaluación de un modelo de clasificación.
+Proyecto básico de machine learning con certificados energéticos de Aragón, España. El notebook recorre la carga de datos, la limpieza, el entrenamiento y la evaluación de un modelo para decidir qué viviendas visitar primero.
 
-## Caso de negocio
+## Problema de negocio
 
-Un banco quiere ofrecer depósitos a plazo por teléfono y necesita decidir a quién llamar primero. Si el equipo comercial tiene 1 000 contactos en su lista y capacidad para hacer 100 llamadas, puede usar el puntaje del modelo para ordenar la lista y empezar por los primeros 100.
+Un equipo de rehabilitación energética tiene capacidad para visitar solo al **20 % de su cartera**. Su objetivo es encontrar la mayor cantidad posible de viviendas con calificación de consumo energético **F o G** dentro de ese cupo.
 
-El modelo aprende de campañas anteriores de un banco portugués. Usa información disponible antes de llamar, como la edad, los préstamos y el historial de campañas. La duración de la llamada queda fuera porque solo se conoce después del contacto.
+El proyecto entrena un **árbol de decisión** que ordena los casos según su probabilidad estimada de pertenecer a F o G. Usa cuatro datos disponibles antes de la visita: año de construcción, superficie registrada, tipo de vivienda y provincia.
 
-## Datos y conexión a Kaggle
+## Datos y metodología
 
-| Elemento | Detalle |
-|---|---|
-| Dataset | `henriqueyamahata/bank-marketing` |
-| Método | `GET` |
-| Endpoint | `https://www.kaggle.com/api/v1/datasets/download/henriqueyamahata/bank-marketing` |
-| Archivo dentro del ZIP | `bank-additional-full.csv` |
-| Autenticación | Descarga pública sin token |
-| Tamaño original | 41 188 filas y 21 columnas |
-| Variable objetivo | `y` — `yes` si contrató el depósito y `no` si no lo contrató |
-
-El notebook descarga el ZIP con `requests` y lee el CSV directamente en memoria con `pandas`.
-
-## Flujo del proyecto
-
-1. **Exploración y limpieza.** Revisa los tipos de datos, identifica valores `unknown` y elimina 12 filas idénticas. Quedan 41 176 registros.
-2. **Preparación.** Convierte la respuesta a `0` y `1`, divide los datos en 80 % para entrenamiento y 20 % para prueba, y prepara las variables numéricas y categóricas. El preprocesamiento se ajusta con los datos de entrenamiento.
-3. **Entrenamiento.** Ajusta una regresión logística y la compara con una referencia que siempre predice la clase más frecuente.
-4. **Evaluación.** Calcula las métricas, muestra la matriz de confusión y ordena los registros de prueba por puntaje de contratación.
+- **Fuente.** El archivo `archive.zip` contiene `energia_aragon.csv` (base original, 192.145 filas) y `df_limpio.csv` (versión ya tratada). El notebook lee directamente el CSV original desde el ZIP.
+- **Limpieza.** Se filtran viviendas existentes, se validan fechas y calificaciones, se corrigen formatos numéricos y se conserva una fila por certificado.
+- **Variable objetivo.** `1` para certificados F o G y `0` para certificados A–E. El consumo calculado y las emisiones quedan fuera de las variables de entrada porque se conocen durante la certificación.
+- **Validación temporal.** Se entrena con 121.620 certificados de 2013–2022 y se prueba con 13.579 de 2023. De la prueba se retiran los certificados con referencias catastrales ya vistas en el período anterior. Los valores faltantes numéricos se completan con la mediana del conjunto de entrenamiento.
 
 ## Resultados
 
-| Modelo | Exactitud | Precisión | Recall | F1 |
-|---|---:|---:|---:|---:|
-| Clase mayoritaria | 88,7 % | 0,0 % | 0,0 % | 0,0 % |
-| Regresión logística | 82,8 % | 29,4 % | 37,6 % | 33,0 % |
+Las tres estrategias se comparan con el mismo presupuesto de **2.715 visitas** en la prueba histórica de 2023.
 
-En el conjunto de prueba, la regresión marcó 1 186 registros para priorizar y 349 de ellos habían contratado el depósito. Esos 349 representan el 37,6 % de las 928 contrataciones reales. La referencia logró mayor exactitud al predecir siempre la respuesta más común y detectó cero contrataciones.
+| Estrategia | Casos F/G encontrados | Casos F/G entre los seleccionados | Cobertura del total F/G |
+|---|---:|---:|---:|
+| Selección al azar (valor esperado) | 626 | 23,1 % | 20,0 % |
+| Visitar primero las viviendas más antiguas | 999 | 36,8 % | 31,9 % |
+| Árbol de decisión | **1.214** | **44,7 %** | **38,8 %** |
 
-La evaluación usa una división aleatoria del histórico. Para estimar el desempeño en una campaña futura, habría que reservar un periodo posterior para la prueba.
+El árbol identificó **215 casos F/G adicionales** frente a la regla de antigüedad, aproximadamente **8 más por cada 100 visitas**. El **ROC AUC fue 0,720**, lo que indica una capacidad moderada para ordenar los casos F/G por encima del resto.
 
-## Cómo ejecutarlo
+La evaluación se hizo con certificados históricos. En una cartera nueva, el puntaje sirve para ordenar visitas y la calificación se confirma con la evaluación técnica.
 
-1. Descarga el [notebook del proyecto](./ML_Basico_Kaggle_Marketing_Bancario.ipynb).
-2. Ábrelo en Google Colab con **Archivo → Subir cuaderno**, o en Jupyter con un kernel de Python 3.
-3. Ejecuta todas las celdas en orden. La primera instala las dependencias y el notebook descarga los datos automáticamente. Se necesita conexión a internet.
+## Cómo ejecutar el proyecto
 
-## Fuentes
+1. Coloca `archive.zip` en la misma carpeta que [ML_Basico_Eficiencia_Energetica_Aragon.ipynb](ML_Basico_Eficiencia_Energetica_Aragon.ipynb).
+2. Si vas a usar Jupyter en tu equipo, instala las dependencias y ábrelo:
 
-- [Bank Marketing en Kaggle](https://www.kaggle.com/datasets/henriqueyamahata/bank-marketing)
-- [Dataset original y diccionario de variables en UCI Machine Learning Repository](https://doi.org/10.24432/C5K306)
+   ```bash
+   python -m pip install jupyterlab pandas numpy matplotlib scikit-learn
+   python -m jupyterlab
+   ```
+
+3. Abre el notebook y ejecuta todas las celdas en orden. Si usas Google Colab, abre el archivo `.ipynb`, sube `archive.zip` al panel **Archivos** de la sesión y ejecuta todas las celdas.
+
+El notebook guarda los resultados de la ejecución e incluye un ejemplo con dos viviendas ficticias para mostrar cómo se construye el orden de visitas.
