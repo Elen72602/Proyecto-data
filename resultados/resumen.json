@@ -1,0 +1,26 @@
+{
+  "lineas_origen": 541909,
+  "lineas_validas": 392692,
+  "clientes_con_ventas_validas": 4338,
+  "observaciones_entrenamiento": 7102,
+  "estrategia_elegida": "Red neuronal",
+  "cupos": 369,
+  "elegibles_prueba": 1846,
+  "recompras_prueba": 610,
+  "recompras_estrategia_elegida": 204,
+  "recompras_regla_base": 159,
+  "precision_estrategia_elegida": 0.5528455284552846,
+  "precision_regla_base": 0.43089430894308944,
+  "precision_azar": 0.3304442036836403,
+  "delta_recompras": 45,
+  "semilla": 42,
+  "sha256_csv": "d07aec9960083af2339975a3f9d3b26313b342dcd9f86cce0b919b1cde639a44",
+  "python": "3.12.16",
+  "versiones": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  }
+}

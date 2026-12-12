@@ -1,0 +1,25 @@
+{
+  "titulo_fuente": "Online Retail",
+  "autor_fuente": "Daqing Chen",
+  "doi_fuente": "10.24432/C5BW33",
+  "url_uci": "https://doi.org/10.24432/C5BW33",
+  "licencia_datos_uci": "CC BY 4.0",
+  "url_licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "dataset_kaggle": "carrie1/ecommerce-data",
+  "url_kaggle": "https://www.kaggle.com/datasets/carrie1/ecommerce-data",
+  "api_kaggle": "https://www.kaggle.com/api/v1/datasets/download/carrie1/ecommerce-data",
+  "archivo": "ecommerce-data.zip/data.csv",
+  "codificacion_kaggle": "Latin-1",
+  "csv_uci_comparado": "https://archive.ics.uci.edu/static/public/352/data.csv",
+  "verificacion": "541909 filas y ocho columnas iguales al leer Kaggle en Latin-1 y UCI en UTF-8.",
+  "periodo": [
+    "2010-12-01",
+    "2011-12-09"
+  ],
+  "filas": 541909,
+  "unidad_fuente": "línea de factura",
+  "unidad_modelado": "cliente por fecha de corte",
+  "sha256_zip": "9540b55941f5da4b5d9de26c4785cfc9f988a05be78c2f1a7104be3bc4e92c43",
+  "sha256_csv": "d07aec9960083af2339975a3f9d3b26313b342dcd9f86cce0b919b1cde639a44",
+  "version_proyecto": "1.0.0"
+}

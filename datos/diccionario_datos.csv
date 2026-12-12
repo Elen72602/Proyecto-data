@@ -1,0 +1,15 @@
+campo,etapa,tipo,unidad,definicion
+InvoiceNo,origen,texto,identificador,Factura. C indica cancelación.
+StockCode,origen,texto,identificador,Código de producto.
+Description,origen,texto,sin unidad,Descripción de producto.
+Quantity,origen,entero,unidades,Cantidad de la línea de factura.
+InvoiceDate,origen,fecha y hora,fecha local,Fecha en formato mes/día/año en el CSV.
+UnitPrice,origen,decimal,GBP/unidad,Precio unitario en libras esterlinas.
+CustomerID,origen,entero nullable,identificador,Clave de cliente usada para agrupar y etiquetar.
+Country,origen,texto,sin unidad,País del cliente.
+corte,modelo,fecha,día,Fecha de referencia del historial.
+recencia_dias,modelo,entero,días,Días desde la última compra válida hasta el corte.
+frecuencia,modelo,entero,facturas/180 días,Facturas únicas en el historial.
+monto_gbp,modelo,decimal,GBP/180 días,Suma bruta de cantidad por precio de compras válidas.
+ticket_medio_gbp,modelo,decimal,GBP/factura,Monto bruto del historial dividido entre las facturas.
+recompra_30d,objetivo,entero binario,0 o 1,Al menos una compra válida desde el corte hasta antes de los 30 días.

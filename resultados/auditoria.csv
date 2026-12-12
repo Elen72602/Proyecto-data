@@ -1,0 +1,6 @@
+paso,filas,retiradas
+Filas de origen,541909,0
+Sin duplicados exactos,536641,5268
+Con fecha e identificador de cliente,401604,135037
+Sin facturas de cancelación,392732,8872
+Con cantidad y precio positivos,392692,40

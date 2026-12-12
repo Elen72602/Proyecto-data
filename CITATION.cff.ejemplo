@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Si reutilizas este proyecto, cita esta versión."
+type: software
+title: "Priorización de clientes para reactivación en comercio electrónico"
+version: 1.0.0
+authors:
+  - given-names: "COMPLETAR NOMBRES"
+    family-names: "COMPLETAR APELLIDOS"
